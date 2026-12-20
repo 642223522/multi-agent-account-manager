@@ -711,8 +711,28 @@ final class AccountWebViewController: UIViewController, WKNavigationDelegate, WK
     }
   }
 
+  static let darkBackground = UIColor(red: 0.07, green: 0.08, blue: 0.11, alpha: 1)
+  static func applyDarkAppearance(to wv: WKWebView) {
+    wv.overrideUserInterfaceStyle = .dark
+    wv.isOpaque = true
+    wv.backgroundColor = darkBackground
+    wv.scrollView.backgroundColor = darkBackground
+    if #available(iOS 15.0, *) { wv.underPageBackgroundColor = darkBackground }
+  }
+  static let forceDarkScript = """
+  (function(){try{
+    var css=':root{color-scheme:dark !important}html{background:#12141c !important}';
+    var add=function(){var s=document.createElement('style');s.textContent=css;(document.head||document.documentElement).appendChild(s);};
+    if(document.documentElement){document.documentElement.style.background='#12141c';document.documentElement.style.colorScheme='dark';}
+    if(document.head){add();}else{document.addEventListener('DOMContentLoaded',add);}
+    try{localStorage.setItem('theme','dark');}catch(e){}
+  }catch(e){}})();
+  """
+
   private func setupUI() {
-    view.backgroundColor = .systemBackground
+    overrideUserInterfaceStyle = .dark
+    view.overrideUserInterfaceStyle = .dark
+    view.backgroundColor = UIColor(red: 0.07, green: 0.08, blue: 0.11, alpha: 1)
 
     headerView.backgroundColor = .secondarySystemBackground
     headerView.translatesAutoresizingMaskIntoConstraints = false
@@ -748,7 +768,7 @@ final class AccountWebViewController: UIViewController, WKNavigationDelegate, WK
     view.addSubview(contentContainer)
 
     popupContainer.isHidden = true
-    popupContainer.backgroundColor = .systemBackground
+    popupContainer.backgroundColor = UIColor(red: 0.07, green: 0.08, blue: 0.11, alpha: 1)
     popupContainer.translatesAutoresizingMaskIntoConstraints = false
     view.addSubview(popupContainer)
 
@@ -893,14 +913,15 @@ final class AccountWebViewController: UIViewController, WKNavigationDelegate, WK
     config.preferences.javaScriptCanOpenWindowsAutomatically = true
     if #available(iOS 14.0, *) {
       config.defaultWebpagePreferences.allowsContentJavaScript = true
-      if UIDevice.current.userInterfaceIdiom == .pad {
-        config.defaultWebpagePreferences.preferredContentMode = .desktop
-      }
+      config.defaultWebpagePreferences.preferredContentMode = .mobile
     } else {
       config.preferences.javaScriptEnabled = true
     }
     config.userContentController.add(WeakScriptMessageProxy(self), name: "diehaoDesktop")
     config.userContentController.add(WeakScriptMessageProxy(self), name: "maamDownload")
+    config.userContentController.addUserScript(
+      WKUserScript(source: Self.forceDarkScript, injectionTime: .atDocumentStart, forMainFrameOnly: false)
+    )
     config.userContentController.addUserScript(
       WKUserScript(source: Self.hookInitScript, injectionTime: .atDocumentStart, forMainFrameOnly: true)
     )
@@ -919,6 +940,7 @@ final class AccountWebViewController: UIViewController, WKNavigationDelegate, WK
     }
 
     let wv = WKWebView(frame: .zero, configuration: config)
+    Self.applyDarkAppearance(to: wv)
     wv.navigationDelegate = self
     wv.uiDelegate = self
     wv.allowsBackForwardNavigationGestures = true
@@ -1832,6 +1854,7 @@ final class AccountWebViewController: UIViewController, WKNavigationDelegate, WK
       }
     }
     let popup = WKWebView(frame: .zero, configuration: configuration)
+    Self.applyDarkAppearance(to: popup)
     popup.navigationDelegate = self
     popup.uiDelegate = self
     popup.customUserAgent = Self.safariUserAgent
