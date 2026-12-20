@@ -27,6 +27,7 @@ rm -rf "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/.fingerprint"/multi
 rm -f "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/deps"/libtauri_plugin_*
 rm -f "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/deps"/libmulti_agent_account_manager*
 
+RUSTFLAGS="${RUSTFLAGS:-} -C link-arg=-Wl,-undefined,dynamic_lookup" \
 cargo build --manifest-path src-tauri/Cargo.toml --target aarch64-apple-ios --release --lib --features tauri/custom-protocol
 
 LIB_SRC="$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/libmulti_agent_account_manager_lib.a"
