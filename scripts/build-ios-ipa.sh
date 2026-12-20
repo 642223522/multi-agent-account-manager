@@ -102,6 +102,12 @@ if "        NSAppTransportSecurity:" not in text:
     )
 
 
+
+# Duo: universal device family (iPhone+iPad) like LC
+text = re.sub(r"(?m)^(\s*TARGETED_DEVICE_FAMILY:\s*).*$", r'\1"1,2"', text)
+if "TARGETED_DEVICE_FAMILY:" not in text:
+    text = text.replace("      PRODUCT_NAME: AccountManager\n", "      PRODUCT_NAME: AccountManager\n      TARGETED_DEVICE_FAMILY: \"1,2\"\n", 1)
+
 # Duo fullscreen: require full screen, all orientations, single scene
 if "        UIRequiresFullScreen:" not in text:
     anchor = "        LSRequiresIPhoneOS: true\n"
