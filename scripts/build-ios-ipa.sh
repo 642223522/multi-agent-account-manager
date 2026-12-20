@@ -101,6 +101,27 @@ if "        NSAppTransportSecurity:" not in text:
         1,
     )
 
+
+# Duo fullscreen: require full screen, all orientations, single scene
+if "        UIRequiresFullScreen:" not in text:
+    anchor = "        LSRequiresIPhoneOS: true\n"
+    block = (
+        "        UIRequiresFullScreen: true\n"
+        "        UISupportedInterfaceOrientations:\n"
+        "          - UIInterfaceOrientationPortrait\n"
+        "          - UIInterfaceOrientationPortraitUpsideDown\n"
+        "          - UIInterfaceOrientationLandscapeLeft\n"
+        "          - UIInterfaceOrientationLandscapeRight\n"
+        "        UISupportedInterfaceOrientations~ipad:\n"
+        "          - UIInterfaceOrientationPortrait\n"
+        "          - UIInterfaceOrientationPortraitUpsideDown\n"
+        "          - UIInterfaceOrientationLandscapeLeft\n"
+        "          - UIInterfaceOrientationLandscapeRight\n"
+        "        UIApplicationSceneManifest:\n"
+        "          UIApplicationSupportsMultipleScenes: false\n"
+    )
+    text = text.replace(anchor, anchor + block, 1)
+
 text = text.replace("      - path: LaunchScreen.storyboard\n", "")
 text = text.replace("        UILaunchStoryboardName: LaunchScreen\n", "        UILaunchScreen: {}\n")
 

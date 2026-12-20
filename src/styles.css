@@ -15452,7 +15452,7 @@ body.wx-split-dragging {
 /* Foldable Duo inner-screen adaptation (approx. 1.43:1, wide landscape).
    Keep the mobile navigation model, but use the extra width instead of
    stretching one phone column across the whole display. */
-@media (min-width: 700px) and (min-aspect-ratio: 6/5) {
+@media (min-width: 560px) and (min-aspect-ratio: 11/10) {
   .wx-mobile.mobile-shell {
     padding-left: env(safe-area-inset-left, 0px);
     padding-right: env(safe-area-inset-right, 0px);
