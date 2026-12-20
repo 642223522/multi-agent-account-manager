@@ -20,10 +20,10 @@ fi
 # Drop cached Tauri plugin (Swift) build outputs: they embed the Xcode
 # toolchain path from the runner that produced them, and a stale cache
 # from an older Xcode breaks linking on a newer runner.
-rm -rf "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/build"/tauri-plugin-*
-rm -rf "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/build"/multi-agent-account-manager-*
-rm -rf "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/.fingerprint"/tauri-plugin-*
-rm -rf "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/.fingerprint"/multi-agent-account-manager-*
+rm -rf "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/build"/tauri[-_]plugin[-_]*
+rm -rf "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/build"/multi[-_]agent[-_]account[-_]manager[-_]*
+rm -rf "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/.fingerprint"/tauri[-_]plugin[-_]*
+rm -rf "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/.fingerprint"/multi[-_]agent[-_]account[-_]manager[-_]*
 rm -f "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/deps"/libtauri_plugin_*
 rm -f "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/deps"/libmulti_agent_account_manager*
 
