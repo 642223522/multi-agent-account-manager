@@ -348,7 +348,8 @@ public class AccountSessionPlugin: Plugin {
   private func applyHostWebViewLayout(_ webview: WKWebView, notifyResize: Bool = false) {
     let apply = { [weak self, weak webview] in
       guard let self = self, let wv = webview else { return }
-      let bgColor = Self.shellBackgroundColor()
+      let bgColor = Self.shellBackgroundColor(themeOverride: "dark")
+      wv.overrideUserInterfaceStyle = .dark
       wv.scrollView.contentInsetAdjustmentBehavior = .never
       if wv.scrollView.contentInset != .zero {
         wv.scrollView.contentInset = .zero
