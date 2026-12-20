@@ -17,6 +17,12 @@ if [ -d "$ROOT_DIR/src-tauri/icons/ios" ] && [ -d "$ROOT_DIR/src-tauri/gen/apple
   cp -f "$ROOT_DIR/src-tauri/icons/ios/"*.png "$ROOT_DIR/src-tauri/gen/apple/Assets.xcassets/AppIcon.appiconset/"
 fi
 
+# Drop cached Tauri plugin (Swift) build outputs: they embed the Xcode
+# toolchain path from the runner that produced them, and a stale cache
+# from an older Xcode breaks linking on a newer runner.
+rm -rf "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/build"/tauri-plugin-*
+rm -rf "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/build"/multi-agent-account-manager-*
+
 cargo build --manifest-path src-tauri/Cargo.toml --target aarch64-apple-ios --release --lib --features tauri/custom-protocol
 
 LIB_SRC="$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/libmulti_agent_account_manager_lib.a"
