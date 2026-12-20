@@ -185,7 +185,16 @@ IPA_PATH="$OUT_DIR/account-manager-ios-unsigned.ipa"
 rm -rf "$BUILD_DIR" "$PAYLOAD_DIR" "$IPA_PATH"
 mkdir -p "$BUILD_DIR" "$SYM_DIR" "$OBJ_DIR"
 
+SWIFT_FORCE_LOAD=""
+while IFS= read -r swift_lib; do
+  SWIFT_FORCE_LOAD="$SWIFT_FORCE_LOAD -Wl,-force_load,$swift_lib"
+done <<EOF
+$(find "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/build" -path '*swift-rs*' -name '*.a' 2>/dev/null)
+EOF
+echo "Swift plugin libs:$SWIFT_FORCE_LOAD"
+
 SKIP_TAURI_XCODE_SCRIPT=1 xcodebuild \
+  OTHER_LDFLAGS="\$(inherited)$SWIFT_FORCE_LOAD" \
   -project "$ROOT_DIR/src-tauri/gen/apple/multi-agent-account-manager.xcodeproj" \
   -target "multi-agent-account-manager_iOS" \
   -configuration release \
