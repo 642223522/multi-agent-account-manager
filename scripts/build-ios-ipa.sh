@@ -22,6 +22,10 @@ fi
 # from an older Xcode breaks linking on a newer runner.
 rm -rf "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/build"/tauri-plugin-*
 rm -rf "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/build"/multi-agent-account-manager-*
+rm -rf "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/.fingerprint"/tauri-plugin-*
+rm -rf "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/.fingerprint"/multi-agent-account-manager-*
+rm -f "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/deps"/libtauri_plugin_*
+rm -f "$ROOT_DIR/src-tauri/target/aarch64-apple-ios/release/deps"/libmulti_agent_account_manager*
 
 cargo build --manifest-path src-tauri/Cargo.toml --target aarch64-apple-ios --release --lib --features tauri/custom-protocol
 
